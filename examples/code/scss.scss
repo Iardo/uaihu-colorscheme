@@ -1,0 +1,47 @@
+// comment
+/* block comment */
+@use "sass:math";
+@import "variables";
+
+$color-main: #3498db;
+$size-base: 16px !default;
+$map: (key1: value1, key2: value2);
+
+@mixin border-radius($radius: 4px) {
+  border-radius: $radius;
+}
+
+@function double($value) {
+  @return $value * 2;
+}
+
+%placeholder { margin: 0; }
+
+.card {
+  @include border-radius(8px);
+  @extend %placeholder;
+  color: darken($color-main, 10%);
+  width: calc(100% - #{$size-base});
+  padding: double($size-base);
+
+  &:hover { color: lighten($color-main, 20%); }
+  &-title { font-size: math.div($size-base, 2) + 4; }
+
+  @media (min-width: 768px) { display: flex; }
+
+  @if $size-base > 10px {
+    margin: 0 !important;
+  } @else if $size-base == 10px {
+    margin: 1em;
+  } @else {
+    margin: 2em;
+  }
+
+  @each $name, $glyph in $map {
+    .icon-#{$name} { content: $glyph; }
+  }
+
+  @for $i from 1 through 3 {
+    .item-#{$i} { width: 10% * $i; }
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalog SYSTEM "catalog.dtd">
+<!-- comment -->
+<catalog xmlns="http://example.com/ns" xmlns:x="http://example.com/extra" version="1.0">
+  <book id="bk101" x:lang="en" available="true">
+    <title>XML &amp; Syntax &#169; &lt;Guide&gt;</title>
+    <price currency="USD">44.95</price>
+    <empty />
+    <description><![CDATA[Raw <text> & data]]></description>
+  </book>
+  <?processing instruction?>
+</catalog>

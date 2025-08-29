@@ -1,0 +1,26 @@
+{{! comment }}
+{{!-- block comment with {{ braces }} --}}
+<div class="user {{#if active}}active{{/if}}" id="{{id}}">
+  <h1>{{title}}</h1>
+  <p>{{{raw_html}}}</p>
+  {{> header name="main" }}
+
+  {{#if admin}}
+    <b>Admin</b>
+  {{else if editor}}
+    <b>Editor</b>
+  {{else}}
+    <b>Viewer</b>
+  {{/if}}
+
+  <ul>
+    {{#each items as |item index|}}
+      <li>{{index}}: {{item.name}} {{upper item.label "text" 29 true}}</li>
+    {{else}}
+      <li>Empty</li>
+    {{/each}}
+  </ul>
+
+  {{#with author}}{{@root.name}} {{this.email}} {{../parent}}{{/with}}
+  {{lookup people 0}} {{(helper arg key=value)}}
+</div>

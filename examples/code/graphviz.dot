@@ -1,0 +1,35 @@
+// comment
+/* block comment */
+# preprocessor-style comment
+digraph Example {
+    graph [rankdir=LR, bgcolor="#1e1e1e", fontname="Helvetica", label="Example graph"];
+    node  [shape=box, style="rounded,filled", fillcolor="#3498db", fontcolor=white];
+    edge  [color=gray, arrowhead=vee];
+
+    start [label="Start", shape=circle, fillcolor=green];
+    process_1 [label=<<b>Bold</b> HTML label>];
+    process_2 [label="Process 2\nwith newline", width=1.5, penwidth=2.0];
+    decision [shape=diamond, label="Done?"];
+    stop [label="Stop", shape=doublecircle];
+
+    start -> process_1 -> process_2;
+    process_2 -> decision [label="check", style=dashed];
+    decision -> stop [label="yes", color=red];
+    decision -> process_1 [label="no", constraint=false];
+
+    subgraph cluster_group {
+        label = "Cluster";
+        style = filled;
+        color = lightgrey;
+        a -> b -> c;
+        { rank = same; b; c }
+    }
+
+    node_1:port_a -> node_2:port_b:n;
+}
+
+graph Undirected {
+    strict;
+    a -- b -- c -- a;
+    edge [weight=3];
+}

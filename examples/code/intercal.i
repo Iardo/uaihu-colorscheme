@@ -1,0 +1,24 @@
+	DO ,1 <- #13
+	PLEASE DO ,1 SUB #1 <- #238
+	DO ,1 SUB #2 <- #108
+	DO ,1 SUB #3 <- #112
+	DO ,1 SUB #4 <- #0
+	DO ,1 SUB #5 <- #64
+	DO ,1 SUB #6 <- #194
+	PLEASE DO ,1 SUB #7 <- #48
+	DO (1) NEXT
+	PLEASE DO .1 <- #1
+	DO .2 <- .1 $ #256
+	DO :1 <- '?.1$.2'~'#0$#65535'
+	DO NOT STASH .1 + .2
+	DO READ OUT ,1
+	PLEASE NOTE this is a comment
+(1)	DO FORGET #1
+	PLEASE DO COME FROM (1)
+	DO (2) NEXT
+	DO RESUME #1
+	PLEASE IGNORE .1
+	DO REMEMBER .1
+	DO ABSTAIN FROM (1)
+	DO REINSTATE (1)
+	PLEASE GIVE UP

@@ -1,0 +1,42 @@
+@charset "UTF-8";
+@import url("reset.css");
+
+:root {
+  --color-main: #3498db;
+  --size-base: 16px;
+}
+
+/* comment */
+div,
+#id,
+.class,
+a[href^="https"],
+li:nth-child(2n + 1)::before {
+  display: flex;
+  margin: 1em 0 -2px;
+  font-family: "Roboto", sans-serif;
+  font-size: calc(var(--size-base) * 1.5);
+  color: red;
+  color: #008000;
+  color: rgba(0, 128, 0, 0.5);
+  color: hsl(240, 100%, 50%);
+  background: url(image.png) no-repeat center / cover;
+  transition: all 0.3s ease-in-out;
+  width: 50%;
+  content: "\201C";
+  color: var(--color-main) !important;
+}
+
+@media (min-width: 768px) and (prefers-color-scheme: dark) {
+  .class:hover > p + span ~ em { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@font-face {
+  font-family: "Custom";
+  src: url("custom.woff2") format("woff2");
+}

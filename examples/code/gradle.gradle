@@ -1,0 +1,69 @@
+// comment
+/* block comment */
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.jetbrains.kotlin.jvm' version '1.9.22'
+    id "com.github.johnrengelman.shadow" version "8.1.1" apply false
+}
+
+group = 'com.example'
+version = '1.0.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_17
+
+ext {
+    MAX_COUNT = 10
+    junit_version = '5.10.0'
+}
+
+repositories {
+    mavenCentral()
+    maven { url "https://jitpack.io" }
+    google()
+}
+
+dependencies {
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+    implementation("com.google.guava:guava:${guava_version}")
+    api project(':core')
+    compileOnly "org.projectlombok:lombok:1.18.30"
+    runtimeOnly files('libs/local.jar')
+    testImplementation "org.junit.jupiter:junit-jupiter:$junit_version"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.example.Main'
+    applicationDefaultJvmArgs = ['-Xmx512m', '-Dfile.encoding=UTF-8']
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:all'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events "passed", "skipped", "failed" }
+}
+
+task hello {
+    group = 'custom'
+    description = 'Prints a greeting'
+    doFirst { println 'Starting' }
+    doLast {
+        def name = project.findProperty('name') ?: 'World'
+        println "Hello, ${name}! ${MAX_COUNT * 2}"
+    }
+}
+
+tasks.register('copyDocs', Copy) {
+    from('src/docs') { include '**/*.md'; exclude '*.tmp' }
+    into "$buildDir/docs"
+    dependsOn hello
+    onlyIf { file('src/docs').exists() && !project.hasProperty('skip') }
+}
+
+if (project.hasProperty('release')) {
+    version = version.replace('-SNAPSHOT', '')
+}

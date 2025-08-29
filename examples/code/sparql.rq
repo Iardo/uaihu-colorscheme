@@ -1,0 +1,19 @@
+# comment
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?name (COUNT(?friend) AS ?total) ?mail
+WHERE {
+  ?person a foaf:Person ;
+          foaf:name ?name ;
+          foaf:age ?age .
+  OPTIONAL { ?person foaf:mbox ?mail . }
+  ?person foaf:knows ?friend .
+  FILTER (?age >= 18 && lang(?name) = "en" && regex(?name, "^A", "i"))
+  FILTER NOT EXISTS { ?person foaf:status "banned"@en }
+  BIND ("2024-01-01"^^xsd:date AS ?since)
+}
+GROUP BY ?name ?mail
+ORDER BY DESC(?total)
+LIMIT 10

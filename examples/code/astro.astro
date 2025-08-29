@@ -1,0 +1,46 @@
+---
+// comment
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import { getCollection } from "astro:content";
+
+interface Props {
+  title: string;
+  count?: number;
+}
+
+const { title, count = 3 } = Astro.props;
+const MAX_COUNT = 10;
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const items = ["a", "b", "c"];
+---
+
+<!-- comment -->
+<Layout title={title}>
+  <h1 class="title" id="main" data-count={count}>{title.toUpperCase()}</h1>
+
+  {posts.length > 0 ? (
+    <ul>
+      {posts.map((post, index) => (
+        <li class:list={["post", { active: index === 0 }]}>
+          <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  ) : <p>No posts</p>}
+
+  <Card client:load title="Interactive" {...Astro.props}>
+    <slot name="extra" />
+    <Fragment slot="footer">Footer</Fragment>
+  </Card>
+
+  <script>
+    const x = 29;
+    console.log(`value ${x}`);
+  </script>
+</Layout>
+
+<style lang="scss">
+  .title { color: #3498db; &:hover { opacity: 0.5; } }
+  :global(body) { margin: 0; }
+</style>

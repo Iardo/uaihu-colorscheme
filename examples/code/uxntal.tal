@@ -1,0 +1,52 @@
+( comment )
+( ( nested ) comment )
+|00 @System &vector $2 &wst $1 &rst $1 &pad $4 &r $2 &g $2 &b $2 &debug $1 &state $1
+|20 @Screen &vector $2 &width $2 &height $2 &auto $1 &pad $1 &x $2 &y $2 &addr $2 &pixel $1 &sprite $1
+|80 @Controller &vector $2 &button $1 &key $1
+|a0 @File &vector $2 &success $2 &stat $2 &delete $1 &append $1 &name $2 &length $2 &read $2 &write $2
+
+%MAX-COUNT { #0a }
+%HALT { #010f DEO }
+%EMIT ( char -- ) { #18 DEO }
+
+|0000
+
+@counter $1
+@position &x $2 &y $2
+
+|0100 ( -> )
+	;on-frame .Screen/vector DEO2
+	#f0f0 .System/r DEO2
+	#f0c0 .System/g DEO2
+	#f0a0 .System/b DEO2
+	#0000 .position/x STZ2
+	BRK
+
+@on-frame ( -> )
+	[ LIT2 &count 00 ] INCk ,&count STR
+	MAX-COUNT LTH ?{ #00 ,&count STR }
+	;sprite-data .Screen/addr DEO2
+	.position/x LDZ2 .Screen/x DEO2
+	.position/y LDZ2 .Screen/y DEO2
+	#01 .Screen/sprite DEO
+	.Controller/button DEI #01 AND ?&pressed
+	BRK
+	&pressed
+		.position/x LDZ2 INC2 .position/x STZ2
+	BRK
+
+@print-text ( str* -- )
+	&while
+		LDAk DUP ?{ POP POP2 JMP2r }
+		EMIT INC2 !&while
+
+@hello-text "Hello, 20 "World! 0a $1
+@sprite-data 3c42 8181 ff81 423c
+
+@square ( n -- n*n )
+	DUP MUL JMP2r
+
+|e000 @label &sub-label
+	;hello-text print-text/while JSR2
+	{ 01 02 03 } ,/relative JMP
+	HALT

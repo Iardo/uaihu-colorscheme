@@ -1,0 +1,35 @@
+// comment
+syntax = "proto3";
+
+package example.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.example.v1";
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_ADMIN = 1;
+}
+
+message User {
+  reserved 4, 6 to 9;
+  string name = 1;
+  int32 age = 2 [deprecated = true];
+  repeated string tags = 3;
+  map<string, double> scores = 5;
+  Role role = 10;
+  google.protobuf.Timestamp created_at = 11;
+
+  oneof contact {
+    string email = 12;
+    string phone = 13;
+  }
+
+  message Address { string street = 1; }
+}
+
+service UserService {
+  rpc GetUser (GetUserRequest) returns (User);
+  rpc Watch (stream GetUserRequest) returns (stream User);
+}

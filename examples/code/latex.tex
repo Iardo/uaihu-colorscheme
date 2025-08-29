@@ -1,0 +1,32 @@
+% comment
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, graphicx}
+\newcommand{\vect}[1]{\mathbf{#1}}
+
+\title{Example \& Title}
+\author{Author Name}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+Some \textbf{bold}, \emph{italic} and \texttt{monospace} text, see Section~\ref{sec:intro} and \cite{knuth1984}.
+
+Inline math $E = mc^2$ and display math:
+\begin{equation}
+  \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}, \quad \vect{v} \in \mathbb{R}^{n}
+\end{equation}
+
+\begin{itemize}
+  \item First item
+  \item Second item with 50\% of \$100
+\end{itemize}
+
+\begin{figure}[h]
+  \includegraphics[width=0.5\textwidth]{image.png}
+  \caption{A figure}
+\end{figure}
+
+\end{document}

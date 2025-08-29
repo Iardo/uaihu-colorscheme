@@ -1,0 +1,14 @@
+{
+  "string": "value with \"escape\" and \u00e9 and \n newline",
+  "number": 29,
+  "float": -3.14e+2,
+  "true": true,
+  "false": false,
+  "null": null,
+  "array": ["a", "b", 1, 2.5, [], {}],
+  "object": {
+    "nested": {
+      "deep": [{ "key": "value" }]
+    }
+  }
+}

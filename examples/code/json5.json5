@@ -1,0 +1,18 @@
+// comment
+/* block comment */
+{
+  unquoted: 'single quoted string',
+  "quoted": "double quoted string",
+  multiline: 'first line \
+second line',
+  hex: 0xDEADBEEF,
+  positive: +1,
+  leading_dot: .5,
+  trailing_dot: 5.,
+  infinity: Infinity,
+  not_a_number: NaN,
+  boolean: true,
+  nothing: null,
+  list: [1, 2, 3,],
+  nested: { key: 'value', },
+}

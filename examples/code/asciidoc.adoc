@@ -1,0 +1,35 @@
+= Document Title
+Author Name <author@example.com>
+v1.0, 2024-01-15
+:toc:
+:icons: font
+
+// comment
+
+== Section
+
+A paragraph with *bold*, _italic_, `monospace`, ^super^ and ~sub~ text.
+A link to https://example.com[Example] and xref:other.adoc[another page].
+
+NOTE: An admonition block.
+
+[source,python]
+----
+def hello():
+    print("hello")
+----
+
+.Table title
+|===
+|Name |Value
+|a |1
+|b |2
+|===
+
+* item
+** nested item
+
+. step one
+. step two
+
+image::diagram.png[Diagram,300]

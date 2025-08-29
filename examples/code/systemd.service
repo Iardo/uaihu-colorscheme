@@ -1,0 +1,31 @@
+# comment
+; comment
+[Unit]
+Description=Example service
+Documentation=https://example.com/docs
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/example
+Environment="NODE_ENV=production" "PORT=3000"
+EnvironmentFile=-/etc/example/env
+ExecStartPre=/usr/bin/test -f /opt/example/config.json
+ExecStart=/usr/bin/node server.js --port ${PORT} \
+    --verbose
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/example
+
+[Install]
+WantedBy=multi-user.target
+Alias=example.service

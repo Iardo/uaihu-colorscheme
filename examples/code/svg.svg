@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- comment -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="200" height="200" viewBox="0 0 200 200">
+  <title>Example</title>
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0000" />
+      <stop offset="100%" stop-color="rgb(0, 0, 255)" stop-opacity="0.5" />
+    </linearGradient>
+    <style>
+      .shape { stroke: #000; stroke-width: 2; }
+    </style>
+  </defs>
+  <g id="group" transform="translate(10, 10) rotate(15)">
+    <rect class="shape" x="0" y="0" width="80" height="80" rx="8" fill="url(#gradient)" />
+    <circle cx="120" cy="40" r="30" fill="none" stroke="green" />
+    <path d="M10 100 C 40 60, 80 140, 120 100 S 180 80, 190 120 Z" fill="currentColor" />
+    <text x="10" y="180" font-family="sans-serif" font-size="14">Text &amp; label</text>
+    <use xlink:href="#group" />
+  </g>
+  <script><![CDATA[ console.log("svg"); ]]></script>
+</svg>

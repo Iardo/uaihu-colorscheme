@@ -1,0 +1,31 @@
+# comment
+---
+string: plain text
+quoted: "double \"quoted\""
+single: 'single ''quoted'''
+number: 29
+float: 3.14
+boolean: true
+nothing: null
+date: 2024-01-15
+anchor: &base
+  name: Ada
+  tags: [a, b, c]
+reference: *base
+merge:
+  <<: *base
+  extra: { key: value }
+list:
+  - first
+  - second: 2
+    third: 3
+block: |
+  literal text
+  keeps newlines
+folded: >-
+  folded text
+  becomes one line
+? complex key
+: complex value
+tagged: !!str 123
+...

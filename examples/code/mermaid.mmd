@@ -1,0 +1,55 @@
+%% comment
+---
+title: Example diagrams
+---
+flowchart LR
+    A[Start] --> B{Decision?}
+    B -->|Yes| C(Process)
+    B -- No --> D[(Database)]
+    C -.-> E((End))
+    D ==> E
+    subgraph group [Group]
+        F[["Subroutine"]] --- G>Flag]
+    end
+    style A fill:#3498db,stroke:#333,stroke-width:2px
+    classDef highlight fill:#f96,color:white
+    class C highlight
+
+sequenceDiagram
+    autonumber
+    participant Client as Web Client
+    actor User
+    User->>Client: Click button
+    Client-)Server: Request (async)
+    activate Server
+    Server-->>Client: Response
+    deactivate Server
+    alt success
+        Client->>User: Show result
+    else failure
+        Client--xUser: Show error
+    end
+    loop Every 5s
+        Client->>Server: Ping
+    end
+    Note over Client,Server: A note
+
+classDiagram
+    class Animal {
+        +String name
+        -int age
+        +speak() String
+    }
+    Animal <|-- Dog
+    Animal "1" o-- "*" Toy : owns
+
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Running : start
+    Running --> [*]
+
+gantt
+    title Plan
+    dateFormat YYYY-MM-DD
+    section Phase
+    Task :done, t1, 2024-01-01, 7d
