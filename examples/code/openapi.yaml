@@ -1,0 +1,56 @@
+# comment
+openapi: 3.1.0
+info:
+  title: Example API
+  description: |
+    Multi-line description with **markdown**.
+  version: 1.0.0
+  contact:
+    email: someone@example.com
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+tags:
+  - name: users
+paths:
+  /users/{id}:
+    get:
+      operationId: get_user
+      summary: Get a user
+      tags: [users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      security:
+        - bearer_auth: []
+components:
+  schemas:
+    User:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string, maxLength: 100, example: Ada }
+        role: { type: string, enum: [admin, editor, viewer], default: viewer }
+        score: { type: number, nullable: true, default: 3.14 }
+  responses:
+    NotFound:
+      description: Not found
+  securitySchemes:
+    bearer_auth:
+      type: http
+      scheme: bearer

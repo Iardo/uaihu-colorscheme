@@ -1,0 +1,54 @@
+# comment
+:const MAX_COUNT 10
+:const SPEED 0x02
+:alias x v0
+:alias y v1
+:alias counter v2
+:calc HALF { MAX_COUNT / 2 }
+:macro wait_frames N {
+	vf := N
+	delay := vf
+	loop
+		vf := delay
+		if vf != 0 then
+	again
+}
+
+: sprite
+	0x3C 0x42 0x81 0x81
+	0xFF 0x81 0x42 0x3C
+
+: main
+	clear
+	x := 10
+	y := 20
+	counter := 0
+	i := sprite
+
+	loop
+		sprite x y 8
+		vf := 5
+		if vf == key then x += SPEED
+		if vf != key begin
+			y += 1
+		end
+		if x > 60 then x := 0
+		counter += 1
+		if counter == MAX_COUNT then jump finished
+		wait_frames 2
+		sprite x y 8
+	again
+
+: finished
+	vf := 0x0F
+	buzzer := vf
+	i := hex counter
+	sprite x y 5
+	return
+
+: data
+	:byte 0xFF
+	:pointer sprite
+	:next label
+: label
+	exit

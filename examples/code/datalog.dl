@@ -1,0 +1,38 @@
+% comment
+// comment
+/* block comment */
+.decl parent(x: symbol, y: symbol)
+.decl ancestor(x: symbol, y: symbol)
+.decl age(name: symbol, value: number)
+.decl adult(name: symbol)
+.decl total(sum: number)
+.type Name <: symbol
+.input parent(IO=file, filename="parent.facts", delimiter="\t")
+.output ancestor
+.printsize adult
+
+parent("tom", "bob").
+parent("bob", "ann").
+parent("bob", "pat").
+age("ann", 12).
+age("bob", 40).
+
+ancestor(x, y) :- parent(x, y).
+ancestor(x, z) :- parent(x, y), ancestor(y, z).
+
+adult(name) :- age(name, value), value >= 18, !parent(name, _).
+
+total(sum) :- sum = sum value : { age(_, value) }.
+
+.functor square(x: number): number
+.comp Graph<T> {
+    .decl edge(a: T, b: T)
+    .decl reach(a: T, b: T)
+    reach(a, b) :- edge(a, b).
+    reach(a, c) :- reach(a, b), edge(b, c).
+}
+.init cities = Graph<symbol>
+
+ratio(x) :- x = 3.14e-2, y = 0xFF, y != 0, z = cat("a", "b"), match("^a.*", z).
+big(x) :- age(_, x), x = max y : { age(_, y) }, x < 100 ; x > 0.
+?- ancestor("tom", Who).

@@ -1,0 +1,49 @@
+; comment
+; SPIR-V
+; Version: 1.5
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %in_uv %out_color
+               OpExecutionMode %main OriginUpperLeft
+               OpSource GLSL 450
+               OpName %main "main"
+               OpName %square_func "square"
+               OpName %in_uv "in_uv"
+               OpDecorate %in_uv Location 0
+               OpDecorate %out_color Location 0
+               OpDecorate %texture DescriptorSet 0
+               OpDecorate %texture Binding 1
+       %void = OpTypeVoid
+       %func = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+       %bool = OpTypeBool
+%ptr_in_v2   = OpTypePointer Input %v2float
+%ptr_out_v4  = OpTypePointer Output %v4float
+      %in_uv = OpVariable %ptr_in_v2 Input
+  %out_color = OpVariable %ptr_out_v4 Output
+    %float_0 = OpConstant %float 0
+ %float_half = OpConstant %float 0.5
+      %int_0 = OpConstant %int 0
+       %true = OpConstantTrue %bool
+%square_func = OpFunction %float None %func
+ %square_lbl = OpLabel
+               OpReturnValue %float_half
+               OpFunctionEnd
+       %main = OpFunction %void None %func
+      %entry = OpLabel
+         %uv = OpLoad %v2float %in_uv
+          %x = OpCompositeExtract %float %uv 0
+          %y = OpFMul %float %x %float_half
+      %color = OpCompositeConstruct %v4float %x %y %float_0 %float_half
+               OpStore %out_color %color
+               OpSelectionMerge %merge None
+               OpBranchConditional %true %then %merge
+       %then = OpLabel
+               OpBranch %merge
+      %merge = OpLabel
+               OpReturn
+               OpFunctionEnd

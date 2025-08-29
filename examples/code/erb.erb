@@ -1,0 +1,31 @@
+<%# comment %>
+<%- require "json" -%>
+<% MAX_COUNT = 10 %>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= @title.upcase %></title>
+    <%= stylesheet_link_tag "application", media: "all" %>
+  </head>
+  <body class="<%= controller_name %> <%= "admin" if @user.admin? %>">
+    <h1>Hello, <%= h @user.name %>!</h1>
+    <%== raw_html %>
+
+    <% if @items.empty? %>
+      <p>No items</p>
+    <% elsif @items.size > MAX_COUNT %>
+      <p>Too many</p>
+    <% else %>
+      <ul>
+        <% @items.each_with_index do |item, index| %>
+          <li id="item-<%= index %>"><%= link_to item.name, item_path(item), class: "link" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= render partial: "footer", locals: { year: 2024, symbol: :value } %>
+    <%- hash = { key: "value", "other" => 3.14 } -%>
+    <%% not evaluated %>
+    <script>const data = <%= raw @data.to_json %>;</script>
+  </body>
+</html>

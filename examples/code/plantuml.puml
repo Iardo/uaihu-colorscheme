@@ -1,0 +1,47 @@
+' comment
+/' block
+comment '/
+@startuml
+!define MAX_COUNT 10
+!include common.puml
+skinparam backgroundColor #1e1e1e
+skinparam monochrome false
+title Example diagram
+
+actor User as U
+participant "Web Client" as Client #3498db
+database "Database" as DB
+entity Server
+
+U -> Client : Click button
+activate Client
+Client -> Server : Request
+Server --> Client : Response
+Client ->> DB : Query
+alt success
+    Client -> U : Show result
+else failure
+    Client -[#red]-> U : Show error
+end
+loop 5 times
+    Client -> Server : Ping
+end
+note right of Server : A note
+deactivate Client
+
+class Animal <<abstract>> {
+    - name : String
+    # age : int
+    + speak() : String
+    {static} + create() : Animal
+}
+interface Speaker
+Animal ..|> Speaker
+Animal <|-- Dog
+Animal "1" o-- "*" Toy : owns
+
+state Idle
+[*] --> Idle
+Idle --> Running : start
+Running --> [*]
+@enduml

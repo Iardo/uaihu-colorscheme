@@ -1,0 +1,29 @@
+// comment
+let MAX_COUNT = 10;
+let threshold = 18;
+let start_time = datetime(2024-01-15T10:00:00Z);
+let window = 1h;
+let names = dynamic(["Ada", "Linus"]);
+let square = (value: long) { value * value };
+
+Users
+| where Timestamp between (start_time .. (start_time + 7d)) and Age >= threshold
+| where Name in (names) and Email !endswith "@test.com" and not(isempty(Role))
+| where Message matches regex @"^Error \d+" or Message contains_cs "fatal"
+| extend Score = round(Points * 3.14e-2, 2), Label = strcat("User: ", Name), Big = iff(Age > 65, "senior", "adult")
+| extend Parsed = parse_json(Payload), Key = tostring(Parsed.key), Item = Parsed.items[0]
+| project-away Payload
+| summarize Total = count(), Average = avg(Age), Latest = max(Timestamp), Distinct = dcount(Name) by bin(Timestamp, window), Role
+| join kind=leftouter (Orders | summarize Spent = sum(Amount) by UserId) on $left.Id == $right.UserId
+| order by Total desc, Role asc nulls last
+| take MAX_COUNT;
+
+SecurityEvent
+| where EventID == 4625 and TimeGenerated > ago(24h)
+| summarize Failures = count() by Account, IpAddress
+| where Failures > 5
+| render timechart with (title="Failures")
+
+.create table Events (Id: int, Name: string, Created: datetime, Data: dynamic)
+.set-or-append Archive <| Events | where Created < ago(30d)
+print message = "Hello, \"world\"", hex = 0xFF, flag = true, nothing = long(null)

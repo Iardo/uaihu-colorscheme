@@ -1,0 +1,5 @@
+id,name,age,active,balance,joined,note
+1,Ada,36,true,1250.50,2024-01-15,"Likes ""math"", code"
+2,Linus,54,false,-30,2023-11-02,
+3,Grace,85,true,0.0,1999-12-31,"Multi
+line"

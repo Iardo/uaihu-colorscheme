@@ -1,0 +1,6 @@
+{"id": 1, "name": "Ada", "active": true, "score": 36.5, "tags": ["math", "code"]}
+{"id": 2, "name": "Linus", "active": false, "score": -4e2, "tags": [], "note": null}
+{"id": 3, "name": "Grace \"Amazing\"", "active": true, "score": 0, "nested": {"key": "value", "list": [1, 2, {"deep": true}]}}
+["array", "as", "line", 1, 2.5, false, null]
+"just a string"
+42

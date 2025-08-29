@@ -1,0 +1,19 @@
+// comment
+/* block comment */
+{
+  // setting description
+  "editor.fontSize": 14,
+  "editor.fontFamily": "'Fira Code', monospace",
+  "editor.formatOnSave": true,
+  "files.exclude": {
+    "**/.git": true, // trailing comment
+    "**/node_modules": true,
+  },
+  "workbench.colorCustomizations": {
+    "editor.background": "#1e1e1e",
+    "statusBar.background": "#007acc" /* inline block */
+  },
+  "terminal.integrated.shell.linux": null,
+  "ratio": -3.14e-2,
+  "list": ["a", "b", 1, false,],
+}

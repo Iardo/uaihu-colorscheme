@@ -1,0 +1,35 @@
+(: comment :)
+(: nested (: comment :) :)
+/catalog/book
+
+//book[@id = "bk101"]/title/text()
+
+//book[price > 10.5 and position() <= 3 and not(@discontinued)]
+
+/catalog/book[last()]/author[1]
+
+//book[contains(title, "XML") or starts-with(@lang, 'en')]/@id
+
+//*[local-name() = 'item' and namespace-uri() = 'http://example.com/ns']
+
+ancestor::section/preceding-sibling::*[1]/following::p[normalize-space(.) != '']
+
+descendant-or-self::node()/child::comment()
+
+(//book/price)[1] + sum(//book/price) div count(//book) mod 3
+
+//book[number(price) * 2 >= 100] | //magazine[@year > 2000]
+
+for $book in //book
+let $total := $book/price * 1.2
+where $book/@available = true()
+order by $book/title
+return <result id="{$book/@id}">{ string-join($book/author, ", ") }</result>
+
+if (exists(//book)) then concat("Found ", count(//book), " books") else "none"
+
+some $price in //book/price satisfies $price > 50
+
+//book/title ! upper-case(.) => string-join(" | ")
+
+map { "key": "value", "other": 3.14e-2 }?key

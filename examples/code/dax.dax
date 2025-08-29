@@ -1,0 +1,19 @@
+// comment
+-- comment
+/* block comment */
+Total Sales =
+VAR current_year = MAX ( 'Calendar'[Year] )
+VAR region_name = "North"
+RETURN
+    CALCULATE (
+        SUM ( Sales[Amount] ),
+        FILTER ( ALL ( 'Calendar' ), 'Calendar'[Year] = current_year ),
+        Sales[Region] = region_name
+    ) / 1000
+
+Margin % =
+IF (
+    NOT ISBLANK ( [Total Sales] ) && [Total Sales] <> 0,
+    DIVIDE ( [Total Sales] - [Total Cost], [Total Sales], 0 ),
+    BLANK ()
+)

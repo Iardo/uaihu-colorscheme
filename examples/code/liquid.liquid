@@ -1,0 +1,38 @@
+{% comment %} block comment {% endcomment %}
+{%- # inline comment -%}
+{% assign page_title = "Products" | upcase %}
+{% capture greeting %}Hello, {{ customer.name | default: "guest" }}!{% endcapture %}
+{% layout "theme" %}
+
+<h1 class="{% if collection.handle == 'sale' %}sale{% endif %}">{{ page_title }}</h1>
+<p>{{ greeting | escape }} {{ 'now' | date: '%Y-%m-%d' }}</p>
+
+{% if cart.item_count > 10 and customer %}
+  <b>Many</b>
+{% elsif cart.item_count == 0 or cart.empty? %}
+  <b>Empty</b>
+{% else %}
+  <b>Few</b>
+{% endif %}
+
+{% unless product.available %}Sold out{% endunless %}
+
+<ul>
+{% for product in collection.products limit: 5 offset: 1 reversed %}
+  {% if forloop.first %}{% continue %}{% endif %}
+  <li>{{ forloop.index }}: {{ product.title | truncate: 20, "..." }} {{ product.price | money }}</li>
+  {% break %}
+{% else %}
+  <li>No products</li>
+{% endfor %}
+</ul>
+
+{% case product.type %}
+  {% when 'shirt' or 'pants' %}Clothing
+  {% else %}Other
+{% endcase %}
+
+{% render 'product-card', product: product, show_price: true, ratio: 3.14 %}
+{% include 'footer' %}
+{% raw %}{{ not_rendered }}{% endraw %}
+{% for i in (1..MAX) %}{{ i | times: 2 | plus: 1 }}{% endfor %}

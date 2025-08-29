@@ -1,0 +1,50 @@
+@* comment *@
+@page "/users/{id:int}"
+@model Example.Pages.UserModel
+@using System.Linq
+@inject ILogger<UserModel> Logger
+@{
+    ViewData["Title"] = "Users";
+    const int MAX_COUNT = 10;
+    var items = new List<string> { "a", "b", "c" };
+    string text = $"Value: {MAX_COUNT}";
+}
+
+<h1 class="@(Model.Active ? "active" : "")">@Model.Title</h1>
+<p>@Html.Raw(Model.Html) @text @@escaped email@example.com</p>
+
+@if (items.Count > 1 && Model.User != null)
+{
+    <b>Many</b>
+}
+else if (items.Count == 1)
+{
+    <b>One</b>
+}
+else
+{
+    <text>None</text>
+}
+
+<ul>
+@foreach (var item in items.Where(i => i.Length > 0))
+{
+    <li id="item-@item">@item.ToUpper() @(items.IndexOf(item) + 1)</li>
+}
+</ul>
+
+<form asp-action="Save" method="post">
+    <input asp-for="Name" class="form-control" />
+    <partial name="_Footer" model="Model" />
+    <button type="submit" @onclick="Save" disabled="@IsBusy">Save</button>
+</form>
+
+@section Scripts {
+    <script>const x = @MAX_COUNT;</script>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private bool IsBusy = false;
+    private async Task Save() => await Task.Delay(100);
+}

@@ -1,0 +1,18 @@
+{ comment }
+{ FALSE: the ancestor of Brainfuck }
+
+[$1=$[\%1\]?~[$1-f;!*]?]f:    { factorial function }
+[$$*]s:                       { square function }
+
+"Hello, world!
+"
+'a,                            { character literal }
+$ 0 1_ 0 1_                    { numbers and negatives }
+5 s;! .                        { call square, print result }
+10 f;! . 10,                   { call factorial, print result }
+1 [$10>~]
+[$. 1+ ]#                      { while loop: count to 10 }
+2 3 + 4 * .                    { arithmetic }
+7 2 > [ "bigger " ] ?          { conditional }
+^ ,                            { read a character and echo it }
+ß                              { flush }

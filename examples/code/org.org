@@ -1,0 +1,45 @@
+#+TITLE: Example Document
+#+AUTHOR: Author Name
+#+OPTIONS: toc:2 num:nil
+#+STARTUP: overview
+# comment
+* Heading level 1 :tag1:tag2:
+** TODO [#A] Task with priority and a deadline
+   DEADLINE: <2024-12-31 Tue> SCHEDULED: <2024-12-01 Sun>
+   :PROPERTIES:
+   :ID:       abc-123
+   :END:
+** DONE Finished task [2/3]
+   CLOSED: [2024-01-15 Mon 10:00]
+*** Sub heading
+Some *bold*, /italic/, _underlined_, =verbatim=, ~code~ and +strikethrough+ text.
+A [[https://example.com][link]] and a footnote[fn:1] and H_2O and E=mc^2.
+
+- Unordered item
+  + Nested item
+- [X] Checked item
+- [ ] Unchecked item
+1. Numbered item
+2. Another item
+
+| Name  | Value |
+|-------+-------|
+| a     | 1     |
+| b     | =A2*2 |
+#+TBLFM: $2=$1
+
+#+BEGIN_SRC python :results output
+def hello():
+    print("hello")
+#+END_SRC
+
+#+BEGIN_QUOTE
+A quote block.
+#+END_QUOTE
+
+#+NAME: example
+#+begin_example
+Example block
+#+end_example
+
+[fn:1] Footnote text.

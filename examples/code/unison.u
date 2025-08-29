@@ -1,0 +1,53 @@
+{{ Unison example }}
+
+use .base List
+
+type Shape = Circle Float | Rect Float Float
+
+structural type Tree a = Leaf | Node (Tree a) a (Tree a)
+
+unique type Person = { name : Text, age : Nat }
+
+ability Store where
+  get : Nat
+  put : Nat -> ()
+
+Shape.area : Shape -> Float
+Shape.area = cases
+  Circle r -> 3.14159 * r * r
+  Rect w h -> w * h
+
+Tree.size : Tree a -> Nat
+Tree.size = cases
+  Leaf -> 0
+  Node l _ r -> Tree.size l + 1 + Tree.size r
+
+Store.run : Nat -> '{Store} a -> a
+Store.run state action =
+  handle !action with cases
+    { a } -> a
+    { Store.get -> resume } -> Store.run state do resume state
+    { Store.put n -> resume } -> Store.run n do resume ()
+
+MAX_ITEMS : Nat
+MAX_ITEMS = 255
+
+greet : Text -> Text
+greet name = "Hello, " ++ name ++ "!\n"
+
+safe_div : Nat -> Nat -> Optional Nat
+safe_div a b =
+  if b == 0 then None else Some (a / b)
+
+main : '{IO, Exception} ()
+main = do
+  ratio = 1.5e3
+  flag = true
+  letter = ?k
+  xs = [1, 2, 3] |> List.map (x -> x * 2)
+  match safe_div 10 2 with
+    Some v -> printLine (Nat.toText v)
+    None -> printLine "none"
+  printLine (greet "Unison")
+
+test> Tree.size.tests.empty = check (Tree.size Leaf == 0)

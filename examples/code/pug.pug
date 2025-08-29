@@ -1,0 +1,38 @@
+//- comment
+// html comment
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title= page_title
+    style.
+      .class { color: red; }
+  body
+    - var items = ['a', 'b', 'c']
+    - var count = 29
+    mixin card(title, active = false)
+      .card(class=active ? 'active' : '')&attributes(attributes)
+        h2.title= title
+        block
+
+    header#top.class.other(data-attr="value", disabled)
+      a(href="https://example.com") Link
+    p Some #[strong bold] and #{interpolated} text with !{raw_html}
+    if count > 10
+      p Many
+    else if count > 0
+      p Few
+    else
+      p None
+    each item, index in items
+      +card(item, true)
+        span= index
+    while count-- > 27
+      li= count
+    case count
+      when 29: p Twenty nine
+      default: p Other
+    include footer.pug
+    script.
+      const x = 29;
+      console.log(x);

@@ -1,0 +1,35 @@
+// comment
+/* block comment */
+@import (reference) "mixins.less";
+
+@color-main: #3498db;
+@size-base: 16px;
+@selector: ~".dynamic";
+
+.border-radius(@radius: 4px) {
+  border-radius: @radius;
+}
+
+.button when (lightness(@color-main) > 50%) {
+  color: black;
+}
+
+.card {
+  .border-radius(8px);
+  &:extend(.base all);
+  color: darken(@color-main, 10%);
+  width: ~"calc(100% - @{size-base})";
+  padding: (@size-base * 2);
+  background+: url("image.png");
+
+  &:hover { color: lighten(@color-main, 20%); }
+  &-title { font-size: @size-base + 4; }
+  @{selector} & { margin: 0 !important; }
+
+  @media (min-width: 768px) { display: flex; }
+}
+
+.loop(@i) when (@i > 0) {
+  .item-@{i} { width: (@i * 10%); }
+  .loop(@i - 1);
+}

@@ -1,0 +1,28 @@
+# comment
+http_requests_total
+
+http_requests_total{job="api", status=~"5..", method!="GET", handler!~"/health.*"}
+
+rate(http_requests_total{job="api"}[5m])
+
+sum by (job, instance) (rate(http_requests_total[5m])) / ignoring(status) group_left sum without (instance) (rate(http_requests_total[5m]))
+
+histogram_quantile(0.95, sum by (le, handler) (rate(http_request_duration_seconds_bucket[10m])))
+
+avg_over_time(node_cpu_seconds_total{mode="idle"}[1h] offset 1d) * 100 > bool 80
+
+topk(5, sum by (pod) (container_memory_usage_bytes{namespace="prod"}))
+
+(node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 < 10 and on(instance) up == 1
+
+predict_linear(node_filesystem_avail_bytes[6h], 24 * 3600) < 0
+
+label_replace(up, "host", "$1", "instance", "(.*):.*")
+
+increase(errors_total[1h]) unless on(job) (maintenance == 1) or vector(0)
+
+sum(rate(http_requests_total[5m] @ end())) + 3.14e-2 - 0xFF ^ 2 % 5
+
+quantile_over_time(0.5, latency_seconds[30m:1m])
+
+absent(up{job="api"}) or count_values("version", build_info)

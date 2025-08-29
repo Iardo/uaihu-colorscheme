@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .class > a:hover { color: #ff0000; margin: 0 auto; }
+    </style>
+  </head>
+  <body>
+    <!-- comment -->
+    <header id="top" class="class other" data-attr="value" hidden>
+      <nav><a href="https://example.com?a=1&amp;b=2" target="_blank">Link &copy; &#169;</a></nav>
+    </header>
+    <form action="/send" method="post">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required disabled />
+      <select><option value="1" selected>One</option></select>
+      <button type="submit" onclick="send()">Send</button>
+    </form>
+    <p>Some <b>bold</b>, <i>italic</i> and <code>code</code> text.</p>
+    <img src="image.png" alt="Image" />
+    <script type="module">
+      const x = 29;
+      const text = `value ${x}`;
+      console.log(x.toString(), text);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# comment
+"""Description of the type"""
+type User implements Node @key(fields: "id") {
+  id: ID!
+  name: String!
+  age: Int
+  score: Float
+  active: Boolean = true
+  role: Role!
+  posts(first: Int = 10, after: String): [Post!]!
+}
+
+enum Role { ADMIN EDITOR VIEWER }
+
+input NewUser { name: String!, role: Role = VIEWER }
+
+query GetUser($id: ID!, $with_posts: Boolean = false) {
+  user(id: $id) {
+    ...UserFields
+    posts @include(if: $with_posts) { title }
+  }
+}
+
+fragment UserFields on User { id name role }
+
+mutation { createUser(input: {name: "Ada", role: ADMIN}) { id } }

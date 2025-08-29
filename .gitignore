@@ -1,0 +1,16 @@
+# include folders:
+!build
+
+# ignored folders:
+.vs
+**/bundle/**/bin
+**/bundle/**/obj
+node_modules
+report/*
+
+# --------------------
+# include files:
+!.gitkeep
+
+# ignored files:
+nuget.exe

@@ -1,0 +1,11 @@
+// comment
+WITH
+  MEMBER [Measures].[Profit Margin] AS
+    ([Measures].[Profit] / [Measures].[Sales]), FORMAT_STRING = "Percent"
+  SET [Top Products] AS
+    TopCount([Product].[Category].Members, 5, [Measures].[Sales])
+SELECT
+  { [Measures].[Sales], [Measures].[Profit Margin] } ON COLUMNS,
+  NON EMPTY [Top Products] * [Date].[Calendar Year].&[2024] ON ROWS
+FROM [Adventure Works]
+WHERE ( [Geography].[Country].&[Canada] )

@@ -1,0 +1,27 @@
+{# comment #}
+{% extends "base.html" %}
+{% set page_title = "Users" %}
+{% import "macros.html" as macros %}
+
+{% macro render_user(user, show_email=false) %}
+  <li class="{{ 'active' if user.active else 'inactive' }}">
+    {{ user.name | title }}
+    {% if show_email and user.email %}<{{ user.email | lower }}>{% endif %}
+  </li>
+{% endmacro %}
+
+{% block content %}
+  <h1>{{ page_title | upper }}</h1>
+  <ul>
+  {% for user in users if user.age >= 18 %}
+    {{ render_user(user, show_email=true) }}
+    {{ loop.index }} {{ user.tags | join(", ") | default("none") }}
+  {% else %}
+    <li>No users</li>
+  {% endfor %}
+  </ul>
+  {% if count == 0 %}Empty{% elif count < 10 %}Few{% else %}Many{% endif %}
+  {% include "footer.html" ignore missing %}
+  {{ "text" ~ 29 ~ true }} {{ not none }} {{ items[0].key }} {{ range(1, 10) }}
+  {% raw %}{{ not rendered }}{% endraw %}
+{% endblock %}

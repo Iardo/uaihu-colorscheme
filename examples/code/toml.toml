@@ -1,0 +1,28 @@
+# comment
+title = "Example"
+enabled = true
+count = 29
+ratio = 3.14
+hex = 0xDEADBEEF
+big = 1_000_000
+inf = inf
+date = 1979-05-27
+time = 07:32:00
+moment = 1979-05-27T07:32:00-08:00
+list = ["a", "b", "c"]
+literal = 'C:\Users\someone'
+multiline = """
+first line
+second line"""
+inline = { name = "Ada", age = 36 }
+
+[server]
+host = "localhost"
+ports = [8000, 8001]
+
+[server.limits]
+max = 100
+
+[[products]]
+name = "Hammer"
+sku = 738594937

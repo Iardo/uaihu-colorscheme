@@ -1,0 +1,12 @@
+# comment
+# PRIMEGAME by John Conway: produces the prime numbers as powers of 2
+[17/91, 78/85, 19/51, 23/38, 29/33, 77/29, 95/23, 77/19, 1/17, 11/13, 13/11, 15/14, 15/2, 55/1]
+
+# input
+2
+
+# addition: 2^a * 3^b -> 3^(a+b)
+[3/2]
+
+# multiplication: 2^a * 3^b -> 5^(a*b)
+[455/33, 11/13, 1/11, 3/7, 11/2, 1/3]

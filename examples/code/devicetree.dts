@@ -1,0 +1,72 @@
+// comment
+/* block comment */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "common.dtsi"
+/include/ "other.dtsi"
+
+#define MAX_COUNT 10
+
+/memreserve/ 0x80000000 0x10000;
+
+/ {
+	model = "Example Board";
+	compatible = "example,board", "vendor,soc";
+	#address-cells = <1>;
+	#size-cells = <1>;
+	interrupt-parent = <&gic>;
+
+	chosen {
+		bootargs = "console=ttyS0,115200 root=/dev/mmcblk0p2 rw";
+		stdout-path = &uart0;
+	};
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a9";
+			reg = <0>;
+			clock-frequency = <800000000>;
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x20000000>;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		ranges;
+
+		uart0: serial@10000000 {
+			compatible = "ns16550a";
+			reg = <0x10000000 0x100>;
+			interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&clk 3>;
+			clock-names = "baud";
+			status = "okay";
+			label = "debug";
+			pinctrl-0 = <&uart0_pins>;
+			gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
+			local-mac-address = [00 11 22 33 44 55];
+			ratio = <(MAX_COUNT * 2)>;
+			bool-property;
+		};
+	};
+};
+
+&uart0 {
+	status = "disabled";
+};
+
+/delete-node/ &unused;

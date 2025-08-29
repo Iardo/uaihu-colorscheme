@@ -1,0 +1,38 @@
+{# comment #}
+{% extends "base.html.twig" %}
+{% import "macros.twig" as macros %}
+{% set page_title = "Users" %}
+{% set items = ['a', 'b', 'c'] %}
+
+{% macro render_user(user, show_email = false) %}
+  <li class="{{ user.active ? 'active' : 'inactive' }}">
+    {{ user.name|title }}{% if show_email and user.email is not empty %} <{{ user.email|lower }}>{% endif %}
+  </li>
+{% endmacro %}
+
+{% block content %}
+  <h1>{{ page_title|upper }}</h1>
+  <p>{{ 'messages.welcome'|trans({'%name%': user.name}) }} {{ raw_html|raw }}</p>
+
+  {% if users|length > 10 %}
+    Many
+  {% elseif users is empty %}
+    None
+  {% else %}
+    Few
+  {% endif %}
+
+  <ul>
+  {% for user in users if user.age >= 18 %}
+    {{ _self.render_user(user, true) }}
+    {{ loop.index }} {{ user.tags|join(', ')|default('none') }} {{ user.created|date('Y-m-d') }}
+  {% else %}
+    <li>No users</li>
+  {% endfor %}
+  </ul>
+
+  {{ include('footer.html.twig', {year: 2024, ratio: 3.14}, with_context = false) }}
+  {{ "text" ~ 29 ~ true }} {{ items[0] }} {{ range(1, 10)|first }} {{ not null }}
+  {% verbatim %}{{ not rendered }}{% endverbatim %}
+  {{ path('profile', {id: user.id}) }} {{ 5 in [1, 5] ? 'yes' : 'no' }}
+{% endblock %}

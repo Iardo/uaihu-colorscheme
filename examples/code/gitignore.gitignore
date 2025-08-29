@@ -1,0 +1,20 @@
+# comment
+# dependencies
+node_modules/
+/vendor
+
+# build output
+build/
+dist
+*.log
+*.py[cod]
+!important.log
+**/temp/*.tmp
+/docs/**/*.html
+logs/debug?.txt
+[Tt]humbs.db
+\#not-a-comment
+trailing-space\ 
+.env
+.env.*
+!.env-example
